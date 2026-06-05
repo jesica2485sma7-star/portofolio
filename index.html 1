@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Jessica Tioris Marpaung</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0f0c29;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Shapes */
+        .shape {
+            position: fixed;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: #667eea;
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: #764ba2;
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(30px) translateX(30px); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>') repeat-x;
+            background-size: 600px 120px;
+            animation: wave 15s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position: 0 0; }
+            100% { background-position: 600px 0; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-top: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .status-badge i {
+            color: #4ade80;
+            margin-right: 8px;
+        }
+
+        /* Konten Utama */
+        .content {
+            padding: 60px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section h2 i {
+            font-size: 1.8em;
+        }
+
+        .section h2::after {
+            content: '';
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, transparent);
+        }
+
+        /* Tentang */
+        .tentang-container {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            backdrop-filter: blur(10px);
+        }
+
+        .tentang-text {
+            font-size: 1.1em;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        /* Pendidikan & Pengalaman */
+        .item {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: translateX(-100%);
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInRight {
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.25);
+            border-left-color: #764ba2;
+        }
+
+        .item h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item .subtitle {
+            color: #764ba2;
+            font-style: italic;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .item .tahun {
+            color: #999;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item .tahun i {
+            color: #667eea;
+        }
+
+        .item p {
+            color: #666;
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: none;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-list li {
+            padding: 10px 0;
+            color: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+        }
+
+        .skill-list li:before {
+            content: "✓ ";
+            color: #4ade80;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .skill-list li:hover {
+            transform: translateX(5px);
+        }
+
+        /* Kontak */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-color: #667eea;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .contact-item .icon {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .icon {
+            transform: scale(1.2) rotate(10deg);
+            color: #764ba2;
+        }
+
+        .contact-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            border-top: 1px solid #ddd;
+            position: relative;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 1em;
+        }
+
+        /* Scroll Animation */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+                font-size: 50px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .section h2 {
+                font-size: 1.6em;
+            }
+
+            .section h2::after {
+                display: none;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .item {
+                padding: 15px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Bar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="profile-pic">👩‍💻</div>
+                <h1>Jessica Tioris Marpaung</h1>
+                <p>Web Developer | UI/UX Designer | Problem Solver</p>
+                <div class="status-badge">
+                    <i class="fas fa-circle"></i> Tersedia untuk Project
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Utama -->
+        <div class="content">
+            <!-- Tentang Saya -->
+            <section class="section hidden">
+                <h2>
+                    <i class="fas fa-user-circle"></i>
+                    Tentang Saya
+                </h2>
+                <div class="tentang-container">
+                    <p class="tentang-text">
+                        Halo! Saya adalah Jessica Tioris Marpaung, seorang developer berpengalaman dengan passion dalam membuat solusi digital yang inovatif dan user-friendly. 
+                        Saya memiliki keahlian dalam pengembangan web frontend dan backend, serta desain UI/UX yang menarik. 
+                        Selalu bersemangat untuk belajar teknologi terbaru dan berkolaborasi dalam tim yang dinamis untuk menciptakan produk berkualitas tinggi.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Pendidikan -->
+            <section class="section hidden">
+                <h2>
+                    <i class="fas fa-graduation-cap"></i>
+                    Pendidikan
+                </h2>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-book"></i>
+                        Sarjana Teknik Informatika
+                    </h3>
+                    <div class="subtitle">Universitas Indonesia</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        2018 - 2022
+                    </div>
+                    <p>Gelar Sarjana dalam bidang Teknik Informatika dengan fokus pada Web Development dan Software Engineering. Prestasi akademik terbaik dengan GPA 3.8/4.0. Menyelesaikan skripsi tentang "Implementasi Machine Learning untuk Sistem Rekomendasi Web"</p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-laptop-code"></i>
+                        Bootcamp Full Stack Web Development
+                    </h3>
+                    <div class="subtitle">Coding Academy Indonesia</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        Maret 2023 - Mei 2023
+                    </div>
+                    <p>Program intensif 12 minggu untuk mengasah skill full-stack web development dengan teknologi terkini seperti React.js, Node.js, Express.js, MongoDB, dan PostgreSQL. Menyelesaikan 5 project real-world dengan klien actual.</p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-certificate"></i>
+                        Sertifikat Google Associate Cloud Engineer
+                    </h3>
+                    <div class="subtitle">Google Cloud Training</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        2023
+                    </div>
+                    <p>Sertifikat keahlian dalam Google Cloud Platform mencakup deployment, monitoring, dan manajemen aplikasi cloud-based.</p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-award"></i>
+                        Sertifikat UI/UX Design Fundamentals
+                    </h3>
+                    <div class="subtitle">Figma Academy</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        2023
+                    </div>
+                    <p>Program pelatihan tentang prinsip-prinsip desain UI/UX, wireframing, prototyping, dan user testing menggunakan Figma.</p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-shield-alt"></i>
+                        Sertifikat Web Security & Cybersecurity
+                    </h3>
+                    <div class="subtitle">Coursera - University of Maryland</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        2024
+                    </div>
+                    <p>Sertifikat dalam keamanan web, mencakup OWASP Top 10, penetration testing, dan best practices dalam security development.</p>
+                </div>
+            </section>
+
+            <!-- Pengalaman -->
+            <section class="section hidden">
+                <h2>
+                    <i class="fas fa-briefcase"></i>
+                    Pengalaman Kerja
+                </h2>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-star"></i>
+                        Senior Frontend Developer
+                    </h3>
+                    <div class="subtitle">PT. Teknologi Maju Indonesia</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        Januari 2023 - Sekarang
+                    </div>
+                    <p>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Mengembangkan aplikasi web responsive menggunakan React.js dan Vue.js untuk klien korporat<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Mengelola tim 5 junior developer dan melakukan code review berkualitas tinggi<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Optimasi performa website hingga mencapai score Lighthouse 95+ dan Core Web Vitals sempurna<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Mengimplementasikan progressive web app dan service worker untuk offline functionality<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Meningkatkan conversion rate klien hingga 40% melalui UI/UX improvements
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-code"></i>
+                        Full Stack Developer
+                    </h3>
+                    <div class="subtitle">Startup Digital Indonesia (E-commerce Platform)</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        Juni 2022 - Desember 2022
+                    </div>
+                    <p>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Mengembangkan fitur-fitur aplikasi web e-commerce dari design hingga deployment production<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Membuat REST API dan GraphQL endpoints menggunakan Node.js dan Express<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Database design dan optimization menggunakan MongoDB dan Redis caching<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Implementasi payment gateway integration (Stripe, GoPay, OVO)<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Meningkatkan performa database query hingga 70% lebih cepat
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-user-tie"></i>
+                        Junior Web Developer
+                    </h3>
+                    <div class="subtitle">Freelancer / PT. Digital Kreatif</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        2021 - 2022
+                    </div>
+                    <p>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Mengerjakan 20+ project website untuk berbagai klien dari startup hingga perusahaan established<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Membangun website company profile, e-commerce, blog, dan aplikasi manajemen inventory<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Melakukan maintenance, update, dan bug fixing untuk website klien<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Mendapatkan rating 4.9/5.0 dari klien dengan total 50+ project completed
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>
+                        <i class="fas fa-graduation-cap"></i>
+                        Software Engineering Intern
+                    </h3>
+                    <div class="subtitle">PT. Tech Solutions Jakarta</div>
+                    <div class="tahun">
+                        <i class="fas fa-calendar"></i>
+                        Januari 2021 - Mei 2021
+                    </div>
+                    <p>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Kontribusi dalam pengembangan fitur pada aplikasi internal perusahaan<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Pembelajaran mendalam tentang best practices dalam software development<br>
+                        <i class="fas fa-check" style="color: #667eea;"></i> Implementasi unit testing dan integration testing menggunakan Jest dan Mocha
+                    </p>
+                </div>
+            </section>
+
+            <!-- Skill -->
+            <section class="section hidden">
+                <h2>
+                    <i class="fas fa-tools"></i>
+                    Skill & Keahlian
+                </h2>
+
+                <div class="skills-container">
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-paint-brush"></i>
+                            Frontend Development
+                        </h3>
+                        <ul class="skill-list">
+                            <li>HTML5, CSS3, JavaScript ES6+/ES12</li>
+                            <li>React.js (Hooks, Context API, Redux)</li>
+                            <li>Vue.js 3 (Composition API)</li>
+                            <li>TypeScript & Flow</li>
+                            <li>Tailwind CSS, Bootstrap, Material-UI</li>
+                            <li>Responsive & Mobile-first Design</li>
+                            <li>Web Animation & GSAP</li>
+                            <li>Progressive Web Apps (PWA)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-server"></i>
+                            Backend Development
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Node.js & Express.js</li>
+                            <li>Python & Django/Flask</li>
+                            <li>RESTful API Design</li>
+                            <li>GraphQL Implementation</li>
+                            <li>Authentication (JWT, OAuth, 2FA)</li>
+                            <li>Microservices Architecture</li>
+                            <li>Websocket & Real-time Applications</li>
+                            <li>API Testing & Documentation (Swagger)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-database"></i>
+                            Database & Storage
+                        </h3>
+                        <ul class="skill-list">
+                            <li>MongoDB & Mongoose ODM</li>
+                            <li>MySQL, MariaDB, PostgreSQL</li>
+                            <li>Firebase & Firestore</li>
+                            <li>Redis (Caching & Session)</li>
+                            <li>Elasticsearch</li>
+                            <li>Database Design & Optimization</li>
+                            <li>Query Optimization & Indexing</li>
+                            <li>Data Migration & Backup</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-cog"></i>
+                            DevOps & Tools
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Git, GitHub, GitLab, Bitbucket</li>
+                            <li>Docker & Docker Compose</li>
+                            <li>Linux Server Administration</li>
+                            <li>AWS (EC2, S3, Lambda, RDS)</li>
+                            <li>Heroku, Vercel, Netlify</li>
+                            <li>CI/CD Pipelines (GitHub Actions)</li>
+                            <li>Nginx & Apache Configuration</li>
+                            <li>SSH, SSL/TLS Certificates</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-paint-palette"></i>
+                            Design & UX
+                        </h3>
+                        <ul class="skill-list">
+                            <li>UI/UX Design Principles</li>
+                            <li>Figma & Adobe XD</li>
+                            <li>Wireframing & Prototyping</li>
+                            <li>User Research & Testing</li>
+                            <li>Design Systems & Component Libraries</li>
+                            <li>Color Theory & Typography</li>
+                            <li>Accessibility (WCAG Compliance)</li>
+                            <li>Interaction Design</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-shield-alt"></i>
+                            Security & Best Practices
+                        </h3>
+                        <ul class="skill-list">
+                            <li>OWASP Top 10 Prevention</li>
+                            <li>XSS, CSRF, SQL Injection Prevention</li>
+                            <li>Secure Coding Practices</li>
+                            <li>Data Encryption & Hashing</li>
+                            <li>Security Audits & Testing</li>
+                            <li>SSL/TLS Implementation</li>
+                            <li>GDPR & Data Privacy Compliance</li>
+                            <li>Penetration Testing Basics</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-chart-line"></i>
+                            Testing & Performance
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Unit Testing (Jest, Mocha)</li>
+                            <li>Integration Testing</li>
+                            <li>End-to-End Testing (Cypress, Selenium)</li>
+                            <li>Performance Optimization</li>
+                            <li>Load Testing & Stress Testing</li>
+                            <li>SEO Optimization</li>
+                            <li>Web Vitals Monitoring</li>
+                            <li>Debugging & Browser DevTools</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fas fa-users"></i>
+                            Soft Skills
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Team Leadership & Mentoring</li>
+                            <li>Agile/Scrum Methodology</li>
+                            <li>Project Management</li>
+                            <li>Communication & Presentation</li>
+                            <li>Problem Solving & Critical Thinking</li>
+                            <li>Attention to Detail</li>
+                            <li>Collaboration & Teamwork</li>
+                            <li>Time Management & Deadline Driven</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kontak -->
+            <section class="section hidden">
+                <h2>
+                    <i class="fas fa-phone"></i>
+                    Hubungi Saya
+                </h2>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <a href="mailto:jessica.marpaung@email.com">jessica.marpaung@email.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Alternatif</h3>
+                        <a href="mailto:jessica.tioris.m@gmail.com">jessica.tioris.m@gmail.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Telepon</h3>
+                        <a href="tel:+6281234567890">+62 812 3456 7890</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>WhatsApp</h3>
+                        <a href="https://wa.me/6281234567890" target="_blank">+62 812 3456 7890</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Lokasi</h3>
+                        <p>Jakarta, Indonesia</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <a href="https://linkedin.com/in/jessica-marpaung" target="_blank">linkedin.com/in/jessica-marpaung</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h3>GitHub</h3>
+                        <a href="https://github.com/jessicamarpaung" target="_blank">github.com/jessicamarpaung</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <h3>Twitter</h3>
+                        <a href="https://twitter.com/jessica_marpaung" target="_blank">@jessica_marpaung</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3>Instagram</h3>
+                        <a href="https://instagram.com/jessica.marpaung" target="_blank">@jessica.marpaung</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fab fa-dribbble"></i>
+                        </div>
+                        <h3>Dribbble</h3>
+                        <a href="https://dribbble.com/jessica-marpaung" target="_blank">dribbble.com/jessica-marpaung</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Website</h3>
+                        <a href="https://jessica-marpaung.com" target="_blank">jessica-marpaung.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>CV/Resume</h3>
+                        <a href="./Jessica_Marpaung_CV.pdf" download>Download CV (PDF)</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2024 Portfolio Jessica Tioris Marpaung. Semua hak cipta dilindungi. Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i></p>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
